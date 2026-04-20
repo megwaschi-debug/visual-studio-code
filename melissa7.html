@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> To-Do List  </title>
+</head>
+<body>
+  <h2>My To-Do List</h2>
+
+
+<input type="text" id="taskInput" placeholder="Enter a task">
+
+<button onclick="addTask()">Add Task</button>
+
+<button onclick="deleteTask()">Delete Button </button>
+
+
+<ul id="taskList"></ul>
+
+<script>
+function addTask() {
+let taskText = document.getElementById("taskInput").value;
+if (taskText === ""){
+  alert("Please enter a task!");
+  return;
+}
+let newTask = document.createElement("li");
+  newTask.innerText = taskText;
+  newTask.style.color = "blue";
+
+  
+   let deleteBtn = document.createElement("button");
+
+  deleteBtn.innerText = "Delete";
+
+  deleteBtn.style.marginLeft = "10px";
+
+deleteBtn.style.backgroundColor = "red";
+
+deleteBtn.style.color = "white";
+
+
+  deleteBtn.onclick = function() {
+
+    newTask.remove();
+
+  };
+
+
+  newTask.appendChild(deleteBtn);
+
+
+  document.getElementById("taskList").appendChild(newTask);
+
+  document.getElementById("taskInput").value = "";
+
+
+
+document.getElementById("taskList").appendChild(newTask);
+document.getElementById("taskInput").value = "";
+document.querySelector("h2").style.color = "pink";
+
+}
+
+
+</script>
+
+</body>
+</html>
+
+
